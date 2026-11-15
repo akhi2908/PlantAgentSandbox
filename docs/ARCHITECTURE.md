@@ -7,7 +7,7 @@ flowchart TB
         SC[scenario.yaml] --> GEN[ammsim generate]
         GEN --> RUN[(run folder)]
         GEN --> KEY[(key/answer_key.json)]
-        RUN --> REP[ammsim replay]
+        RUN --> REP[ammsim replay --speed 0]
         REP --> DB[(live.sqlite)]
     end
     subgraph SYS["Simulated enterprise systems"]
@@ -43,4 +43,4 @@ Only in AmmoniaSim's `runs/<name>/key/`. Only `sandbox/scoring/` reads it. Agent
 `sandbox/mcp/` (ADR 0002), so what they conclude comes from observations alone.
 
 ## Interfaces
-To be filled in by milestones 1 (data model), 3 (tool schemas) and 4 (approval queue).
+To be filled in by milestones 1 (data model), 3 (tool schemas and the simulated clock, ADR 0005) and 6 (approval queue).

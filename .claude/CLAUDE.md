@@ -98,7 +98,7 @@ unit), do not work around it here: add it to "Upstream requests" in docs/PLAN.md
 - Fast tests (run before every commit): `.venv/bin/pytest`
 - Slow end-to-end tests (run before ticking a milestone): `.venv/bin/pytest -m slow`
 - Make a plant run: `.venv/bin/ammsim generate scenarios/<name>.yaml --out runs/<name>` then
-  `.venv/bin/ammsim replay runs/<name> --speed 600 --db runs/<name>/live.sqlite`
+  `.venv/bin/ammsim replay runs/<name> --speed 0 --db runs/<name>/live.sqlite`
 
 **Layout.**
 ```
