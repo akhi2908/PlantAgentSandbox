@@ -1,0 +1,24 @@
+[project]
+name = "plant-agent-sandbox"
+version = "0.1.0"
+description = "Agents running plant services on simulated AmmoniaSim data, with human approval"
+requires-python = ">=3.12"
+dependencies = [
+    "ammsim @ git+https://github.com/akhi2908/AmmoniaSim@0eeeafae70d61ae257040469f46ea9ba67f30936",
+    "pydantic>=2",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["sandbox*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: end-to-end agent runs (run with -m slow)"]
+addopts = "-m 'not slow'"
